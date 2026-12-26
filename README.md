@@ -2,7 +2,7 @@
 
 # SandFly scripts by Shihabudheen K.T
 
-Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking and saved snippets, for the SandFly screen reader on Android.
+Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking, saved snippets and translation, for the SandFly screen reader on Android.
 
 | Script | App | What it does | Version |
 | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking and saved
 | `kts-whatsapp-complete-suite.lua` | WhatsApp and WhatsApp Business | Makes WhatsApp fully accessible: buttons inside messages in the Actions menu, Read more expansion, audio and message reading controls, delivery statuses, and voice recording. | 7.2 |
 | `accessible-nekogram.lua` | Nekogram | Moves Open Voice Transcription into the Actions menu and adds voice recording and message selection commands. | 1.1 |
 | `favorite-text.lua` | Any app | Snippet manager: saved snippets with categories, search, pinning, dynamic variables and backup. | 4.3 |
+| `kts-instant-translator.lua` | Any app | Two-way translator: any language to Malayalam, Malayalam or any language to English, or smart auto-toggle, with a reading control and clipboard support. | 2.2 |
 
 ## Install
 
