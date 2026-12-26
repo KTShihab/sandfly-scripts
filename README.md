@@ -1,0 +1,29 @@
+ഷിഹാബുദ്ധീൻ കെ. ടി. എഴുതിയ സാൻഡ്ഫ്ലൈ സ്ക്രിപ്റ്റുകൾ, എല്ലാം ഇവിടെ ഒരിടത്ത്.
+
+# SandFly scripts by Shihabudheen K.T
+
+Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking and saved snippets, for the SandFly screen reader on Android.
+
+| Script | App | What it does | Version |
+| --- | --- | --- | --- |
+| `kts-expense-manager.lua` | Any app | Keeps a list of expenses and income and reads back totals and net for today, this month and all time, by category and by source. Backup and restore, and a daily reminder. Everything works from one reading control. | 1.4 |
+| `blindgram-control-suite.lua` | blindGram | A compact control suite for the main screen, chat actions, the audio player and direct messages, plus one-gesture voice record and send. | 2.9 |
+| `kts-whatsapp-complete-suite.lua` | WhatsApp and WhatsApp Business | Makes WhatsApp fully accessible: buttons inside messages in the Actions menu, Read more expansion, audio and message reading controls, delivery statuses, and voice recording. | 7.2 |
+| `accessible-nekogram.lua` | Nekogram | Moves Open Voice Transcription into the Actions menu and adds voice recording and message selection commands. | 1.1 |
+| `favorite-text.lua` | Any app | Snippet manager: saved snippets with categories, search, pinning, dynamic variables and backup. | 4.3 |
+
+## Install
+
+1. Go to **Scripts** > **Script sources** > **Add source**.
+2. Enter `github.com/KTShihab/sandfly-scripts` and select **Add**.
+3. Open the source, then select a script to install it.
+
+## Updates
+
+With **Update scripts automatically** on, SandFly checks the installed scripts for newer versions in their sources once a day. A newer version installs without asking when it has the same author, needs no new permissions, is made for your version of SandFly, and comes from the source the script was installed from.
+
+Each script also has its own repository. SandFly follows the source you installed from, so install each script from one place and keep updating it from there.
+
+## Author
+
+Shihabudheen K.T
