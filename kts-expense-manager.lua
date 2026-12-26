@@ -100,7 +100,7 @@
 local manifest = {
   id = 'kts.expense-manager',
   name = 'KTS Expense Manager',
-  author = 'Shihab Kt',
+  author = 'Shihabudheen K.T',
   version = '1.4',
   description = 'Expenses and income, with totals and net, from one reading control or your own gestures. Backup and restore, and a daily reminder. Lists and entries open inside the control.',
   minApiVersion = 8,
