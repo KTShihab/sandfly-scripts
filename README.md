@@ -15,6 +15,7 @@ Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking, saved sn
 | `kts-mark-copy.lua` | Any app | Start mark / end mark copy tool for any app or web page: unlimited scrolling, swipe or continuous reading capture, same-screen jump range, reliable clipboard append on Android 10 to 16, and a preview. | 1.1 |
 | `kts-voice-recorder.lua` | Any app | Background M4A voice recorder: native vibration cues even with SandFly vibration off, silent start, pause and resume, live tutorial capture, and a window on stop with play, rename and share. | 1.2 |
 | `kts-voice-typing.lua` | Any app | Voice typing into any edit box using Google speech recognition, without opening the keyboard, with continuous live mode, automatic punctuation and translation. | 1.5 |
+| `kts-tv-radio.lua` | Any app | Live audio player for Malayalam news TV channels and AIR Malayalam Akashvani stations, with call and audio focus handling and reading controls. | 1.1 |
 
 ## Install
 
