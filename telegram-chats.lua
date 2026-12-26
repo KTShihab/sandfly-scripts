@@ -23,7 +23,7 @@
 local manifest = {
   id = 'shihab.home.chat.action',
   name = 'Telegram',
-  author = 'Shihab',
+  author = 'Shihabudheen K.T',
   version = '4.0',
   minApiVersion = 8,
   testedApiVersion = 8,
