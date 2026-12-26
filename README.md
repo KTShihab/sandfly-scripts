@@ -16,6 +16,7 @@ Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking, saved sn
 | `kts-voice-recorder.lua` | Any app | Background M4A voice recorder: native vibration cues even with SandFly vibration off, silent start, pause and resume, live tutorial capture, and a window on stop with play, rename and share. | 1.2 |
 | `kts-voice-typing.lua` | Any app | Voice typing into any edit box using Google speech recognition, without opening the keyboard, with continuous live mode, automatic punctuation and translation. | 1.5 |
 | `kts-tv-radio.lua` | Any app | Live audio player for Malayalam news TV channels and AIR Malayalam Akashvani stations, with call and audio focus handling and reading controls. | 1.1 |
+| `telegram-chats.lua` | Telegram | Keeps a list of Telegram chats and channels in a reading control called Chats: swipe to open one, give it a gesture, and add, remove or count them. | 4.0 |
 
 ## Install
 
