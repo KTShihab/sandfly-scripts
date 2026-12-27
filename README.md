@@ -2,7 +2,7 @@
 
 # SandFly scripts by Shihabudheen K.T
 
-Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking, saved snippets and translation, for the SandFly screen reader on Android.
+Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking, saved snippets, translation and Quran radio, for the SandFly screen reader on Android.
 
 | Script | App | What it does | Version |
 | --- | --- | --- | --- |
@@ -17,6 +17,7 @@ Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking, saved sn
 | `kts-voice-typing.lua` | Any app | Voice typing into any edit box using Google speech recognition, without opening the keyboard, with continuous live mode, automatic punctuation and translation. | 1.5 |
 | `kts-tv-radio.lua` | Any app | Live audio player for Malayalam news TV channels and AIR Malayalam Akashvani stations, with call and audio focus handling and reading controls. | 1.1 |
 | `telegram-chats.lua` | Telegram | Keeps a list of Telegram chats and channels in a reading control called Chats: swipe to open one, give it a gesture, and add, remove or count them. | 4.0 |
+| `quran-radio.lua` | Any app | Streams Quran recitations from chosen Qaris, Surah-by-Surah Malayalam audio translation from Archive.org with local caching, live translation radios, and text translation reading ayah by ayah down to word and character. | 1.9.1 |
 
 ## Install
 
