@@ -18,7 +18,7 @@ Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking, saved sn
 | `kts-tv-radio.lua` | Any app | Live audio player for Malayalam news TV channels and AIR Malayalam Akashvani stations, with call and audio focus handling and reading controls. | 1.1 |
 | `telegram-chats.lua` | Telegram | Keeps a list of Telegram chats and channels in a reading control called Chats: swipe to open one, give it a gesture, and add, remove or count them. | 4.0 |
 | `shihabudheen.quran-radio.lua` | Any app | Streams Quran recitations from chosen Qaris, Surah-by-Surah Malayalam audio translation from Archive.org with local caching, live translation radios, and text translation reading ayah by ayah down to word and character. | 1.9.1 |
-| `shihab.call-control.lua` | Any app | One-finger swipe down answers a ringing call and toggles the speaker during a call, one-finger swipe up declines or ends it, two-finger swipe down opens Add call, two-finger swipe up opens the dialpad; every gesture only acts on a call screen and otherwise does what it normally does. | 1.2 |
+| `shihab.call-control.lua` | Any app | Call control (beta): one-finger swipe down answers a ringing call and toggles the speaker during a call, one-finger swipe up declines or ends it, two-finger swipe down opens Add call, two-finger swipe up opens the dialpad; every gesture only acts on a call screen and otherwise does what it normally does. | 1.3 |
 
 ## Install
 
