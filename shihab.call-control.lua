@@ -1,4 +1,4 @@
--- Call control, a SandFly script for Android. Version 1.2.
+-- Call control, a SandFly script for Android. Version 1.3, beta.
 --
 -- On a call screen only:
 --   Swipe down with one finger   answers a ringing call, and switches the speaker during a call.
@@ -16,12 +16,12 @@
 
 local manifest = {
   id = 'shihab.call-control',
-  name = 'Call control',
+  name = 'Call control (beta)',
   author = 'Shihabudheen K.T',
-  version = '1.2',
+  version = '1.3',
   minApiVersion = 6,
   testedApiVersion = 6,
-  description = 'On a call screen: one-finger swipe down answers a ringing call or switches the speaker, one-finger swipe up declines or ends the call, two-finger swipe down opens Add call and two-finger swipe up opens the dialpad. Everywhere else each swipe does what it normally does.',
+  description = 'Beta, still being tested. On a call screen: one-finger swipe down answers a ringing call or switches the speaker, one-finger swipe up declines or ends the call, two-finger swipe down opens Add call and two-finger swipe up opens the dialpad. Everywhere else each swipe does what it normally does.',
   permissions = { 'screen', 'actions', 'input', 'speech', 'system', 'java' },
   commands = {
     { id = 'down', title = 'Swipe down: answer or speaker' },
