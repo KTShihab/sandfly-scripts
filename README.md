@@ -19,6 +19,7 @@ Accessible helpers for WhatsApp, blindGram, Nekogram, expense tracking, saved sn
 | `telegram-chats.lua` | Telegram | Keeps a list of Telegram chats and channels in a reading control called Chats: swipe to open one, give it a gesture, and add, remove or count them. | 4.0 |
 | `shihabudheen.quran-radio.lua` | Any app | Streams Quran recitations from chosen Qaris, Surah-by-Surah Malayalam audio translation from Archive.org with local caching, live translation radios, and text translation reading ayah by ayah down to word and character. | 1.9.1 |
 | `shihab.call-control.lua` | Any app | Call control (beta): one-finger swipe down answers a ringing call and toggles the speaker during a call, one-finger swipe up declines or ends it, two-finger swipe down opens Add call, two-finger swipe up opens the dialpad; every gesture only acts on a call screen and otherwise does what it normally does. | 1.3 |
+| `telefluent.lua` | TeleFluent | Hides Open Voice Transcription, Share and Reply inside message rows and offers them in the Actions menu, puts Forward, Save to Downloads, Save to Music and Save to Gallery in the same menu from the message options popup, adds the audio player speed and close buttons, and starts or sends a voice message with one swipe down on the record button. | 1.8 |
 
 ## Install
 
