@@ -25,10 +25,12 @@
 -- HOW THE MESSAGE OPTIONS ENTRIES WORK
 -- Every message row offers its own accessibility action, "Message options", which
 -- opens a popup window of the client. Each row in that popup is a clickable container
--- holding a text label, such as Forward or Save to Downloads. Forward, Save to
--- Downloads, Save to Music and Save to Gallery are added to the Actions menu of a row
--- that has that action. Choosing one performs it, waits for the popup, finds the row
--- whose label is exactly the one asked for, and clicks it. The popup is its own
+-- holding a text label, such as Forward or Save to Downloads. Forward is added to the
+-- Actions menu of a row that has that action, with one more entry chosen by the kind of
+-- message the row says it is: Copy text for a text message, Save to Music for a voice
+-- or audio message, Save to Gallery for a picture and Save to Downloads for a file.
+-- Choosing one performs it, waits for the popup, finds the row whose label is exactly
+-- the one asked for, and clicks it. The popup is its own
 -- window, which is how a label in it is told apart from a button of the same name
 -- inside the message row. When the label is not in the popup, nothing is clicked: it
 -- says what the message does offer instead, and closes the popup.
@@ -77,10 +79,10 @@ local manifest = {
   id = 'telefluent-tidy-rows',
   name = 'TeleFluent',
   author = 'Shihabudheen K.T',
-  version = '1.8',
+  version = '1.9',
   minApiVersion = 6,
   testedApiVersion = 10,
-  description = 'Everything this script does for TeleFluent in one place: it hides Open Voice Transcription, Share and Reply inside message rows and offers them in the Actions menu of the message, and a swipe down on the record button starts a voice recording the Telegram way, holding and sliding up, or sends a recording that is under way. It also offers Forward, Save to Downloads, Save to Music and Save to Gallery in the Actions menu of a message, taken from the Message options popup of that message when it is opened, and it offers the speed and close buttons of the audio player in the Actions menu while the player is on screen.',
+  description = 'Everything this script does for TeleFluent in one place: it hides Open Voice Transcription, Share and Reply inside message rows and offers them in the Actions menu of the message, and a swipe down on the record button starts a voice recording the Telegram way, holding and sliding up, or sends a recording that is under way. It also offers Forward in the Actions menu of a message, with one more entry chosen by the kind of message: Copy text for a text message, Save to Music for a voice or audio message, Save to Gallery for a picture and Save to Downloads for a file, taken from the Message options popup of that message when it is opened, and it offers the speed and close buttons of the audio player in the Actions menu while the player is on screen.',
   apps = { 'com.telefluent.client' },
   permissions = { 'screen', 'actions', 'input', 'speech', 'system' },
   rules = {
@@ -436,15 +438,57 @@ local OPTIONS_ACTION = 'message options'
 -- Labels that are always in the popup. They are used only to tell that it opened.
 local POPUP_MARKERS = { 'Open Profile', 'Forward', 'Pin', 'Report', 'Delete' }
 
--- The entries added to the Actions menu of a message row, with the label each one
--- looks for in the popup. The label is compared exactly, so nothing near it is ever
+-- The row of a message says what kind it is in its text: a voice message row begins
+-- "Voice message", then its length, whether it was played, its size and its time; a
+-- file row names the file and its size; a photo row says Photo. That decides which
+-- entry the Actions menu gets, so a text message is not offered saves it cannot use.
+-- The labels each entry looks for are compared exactly, so nothing near one is ever
 -- clicked.
-local MESSAGE_OPTIONS = {
-  { title = 'Forward', label = 'Forward' },
-  { title = 'Save to Downloads', label = 'Save to Downloads' },
-  { title = 'Save to Music', label = 'Save to Music' },
-  { title = 'Save to Gallery', label = 'Save to Gallery' },
+local KIND_ENTRIES = {
+  text = { title = 'Copy text', labels = { 'Copy text', 'Copy' } },
+  audio = { title = 'Save to Music', labels = { 'Save to Music' } },
+  picture = { title = 'Save to Gallery', labels = { 'Save to Gallery' } },
+  file = { title = 'Save to Downloads', labels = { 'Save to Downloads' } },
 }
+
+-- Labels the popup always has, which are not worth reading back when the one wanted
+-- is missing.
+local COMMON_LABELS = {
+  'open profile', 'reply', 'share', 'forward', 'pin', 'report', 'delete',
+  'select', 'edit', 'enter selection mode',
+}
+
+local function message_kind(item)
+  local text = item and item.text
+  if type(text) ~= 'string' or text == '' then
+    return nil
+  end
+  local t = lower(text)
+  if string.find(t, 'voice message', 1, true) or string.find(t, 'audio', 1, true)
+    or string.find(t, 'music', 1, true) then
+    return 'audio'
+  end
+  if string.find(t, 'photo', 1, true) or string.find(t, 'picture', 1, true)
+    or string.find(t, 'image', 1, true) or string.find(t, 'sticker', 1, true) then
+    return 'picture'
+  end
+  local sized = string.find(t, ' kb', 1, true) or string.find(t, ' mb', 1, true)
+  if string.find(t, 'file', 1, true) or string.find(t, 'document', 1, true)
+    or (sized and string.find(t, '%.%w%w%w')) then
+    return 'file'
+  end
+  return 'text'
+end
+
+local function common_label(text)
+  local t = lower(text)
+  for _, label in ipairs(COMMON_LABELS) do
+    if t == label then
+      return true
+    end
+  end
+  return false
+end
 
 local POPUP_WAIT_MS = 2500
 local POPUP_STEP_MS = 100
@@ -618,7 +662,7 @@ local function activate_in_popup(item)
   return press_item(item)
 end
 
-local function choose_message_option(row, title, label)
+local function choose_message_option(row, title, labels)
   if not row then
     sf.speak('Nothing focused to read Message options from', { interrupt = true })
     return
@@ -640,12 +684,25 @@ local function choose_message_option(row, title, label)
     return
   end
 
-  local target = find_popup_item(row, { text = label })
+  -- The labels are tried in order, the exact text each time.
+  local target = nil
+  for _, label in ipairs(labels) do
+    target = find_popup_item(row, { text = label })
+    if target then
+      break
+    end
+  end
   if not target then
     -- Say what this message does offer, and touch nothing.
     local others = {}
     for _, text in ipairs(popup_labels(row)) do
-      if string.sub(lower(text), 1, 8) == 'save to ' and lower(text) ~= lower(label) then
+      local wanted = false
+      for _, label in ipairs(labels) do
+        if lower(text) == lower(label) then
+          wanted = true
+        end
+      end
+      if not wanted and not common_label(text) then
         others[#others + 1] = text
       end
     end
@@ -736,13 +793,22 @@ sf.onActions(function(item)
   -- really holds is decided when one is chosen, because the popup differs from message
   -- to message: a voice message offers Save to Music, a picture Save to Gallery.
   if has_message_options(item) then
-    for _, option in ipairs(MESSAGE_OPTIONS) do
-      local title = option.title
-      local label = option.label
+    -- Forward is in the popup of every kind of message.
+    list[#list + 1] = {
+      title = 'Forward',
+      run = function(row)
+        choose_message_option(row or item, 'Forward', { 'Forward' })
+      end,
+    }
+    -- One entry more, chosen by the kind of message the row says it is.
+    local entry = KIND_ENTRIES[message_kind(item) or '']
+    if entry then
+      local title = entry.title
+      local labels = entry.labels
       list[#list + 1] = {
         title = title,
         run = function(row)
-          choose_message_option(row or item, title, label)
+          choose_message_option(row or item, title, labels)
         end,
       }
     end
