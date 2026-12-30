@@ -1,11 +1,11 @@
 local manifest = {
   id = 'favorite-text',
   name = 'Favorite Text',
-  version = '4.3',
+  version = '4.4',
   author = 'Shihabudheen K.T',
   minApiVersion = 8,
   testedApiVersion = 8,
-  description = 'Advanced snippet manager for SandFly API v8 with category-filtered Reading Control navigation, category management via Action Menu, edit-box Actions menu shortcut, searchable window, pinning, dynamic variables, and file/clipboard backups.',
+  description = 'Keeps the text you use again and again, and puts it into any edit box. Save a snippet from the field you are in, from the clipboard, from the last thing SandFly said, or type a new one. Snippets are grouped in categories, can be searched and pinned to the top, and can hold {date}, {time}, {day} and {clipboard}, which change each time one is used.\n\nFeatures:\n- A manager window with categories, search and pinning\n- Insert a snippet into the focused edit box, or copy it\n- Save text from the field, the clipboard or the last spoken phrase\n- Dynamic text: {date}, {time}, {day} and {clipboard}\n- Backup and restore with a file or the clipboard\n- Commands, reading controls and an entry in the edit box Actions menu',
   permissions = { 'screen', 'actions', 'speech', 'input', 'clipboard', 'system', 'dialogs', 'files' },
   settings = {
     {

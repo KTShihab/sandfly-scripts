@@ -1,11 +1,11 @@
 local manifest = {
   id = 'kts-mark-copy',
   name = 'KTS Mark & Copy',
-  version = '1.1',
+  version = '1.2',
   author = 'Shihabudheen K.T',
   minApiVersion = 8,
   testedApiVersion = 8,
-  description = 'Universal Start Mark / End Mark copy tool for any app or web page. Supports unlimited scrolling, swipe/continuous reading capture, same-screen jump range, reliable Android 10-16 clipboard append, and preview.',
+  description = 'Copies a long stretch of text from any app or web page. Set a start mark where the text begins, read or swipe on to where it ends, and set the end mark: everything between them is copied. It works past the bottom of the screen, so a long page can be marked while it scrolls, and the clipboard append is reliable on Android 10 to 16.\n\nFeatures:\n- Start mark and end mark, then copy everything between them\n- Swipe or continuous reading capture across a long page\n- Mark a range that fits on one screen, without scrolling\n- Append more text to what is already copied\n- A preview of the marked text before it is copied\n- Settings for capture mode, line separator and text extraction',
   permissions = { 'screen', 'speech', 'clipboard', 'input', 'dialogs' },
   settings = {
     {

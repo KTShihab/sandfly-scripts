@@ -24,10 +24,10 @@ local manifest = {
   id = 'shihab.home.chat.action',
   name = 'Telegram',
   author = 'Shihabudheen K.T',
-  version = '4.0',
+  version = '4.1',
   minApiVersion = 8,
   testedApiVersion = 8,
-  description = 'Keeps a list of Telegram chats and channels. In the reading control called Chats, swipe to a chat to open it, give it a gesture, or add, remove or count the chats.',
+  description = 'Keeps a list of Telegram chats and channels in a reading control called Chats, so the chats you open most are a swipe away instead of on the home screen. Add a chat by its username or phone number and give it a name, give each one a gesture, and open it from the control.\n\nFeatures:\n- A reading control named Chats that lists the saved chats\n- Open a chat from the list, or run the gesture it was given\n- Add a chat by username or phone number, with a country code\n- Remove a chat, or hear how many are saved\n- A command for each saved chat, to put on a gesture or in the Actions menu\n- The same list in the Actions menu, if that setting is turned on',
   permissions = { 'input', 'screen', 'speech', 'dialogs', 'system' },
   settings = {
     { key = 'country', type = 'text', title = 'Country code', default = '91',

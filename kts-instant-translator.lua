@@ -1,11 +1,11 @@
 local manifest = {
   id = 'kts-instant-malayalam-translator',
   name = 'KTS Instant Translator',
-  version = '2.2',
+  version = '2.3',
   author = 'Shihabudheen K.T',
   minApiVersion = 8,
   testedApiVersion = 8,
-  description = 'Instant two-way translator for SandFly: translate any language to Malayalam, Malayalam/any language to English, or smart auto-toggle, with dedicated Reading Control and clipboard support.',
+  description = 'Translates text without leaving the app you are in. It reads the focused text or the clipboard, translates it, and reads the translation out. Any language can go to Malayalam, Malayalam or any language can go to English, or it can pick the direction itself.\n\nFeatures:\n- Translate the focused text to Malayalam or to English, or let it choose\n- Translate the clipboard either way\n- Show the last translation again\n- A choice of translation engine\n- Copy the translation to the clipboard, or speak it in the right voice\n- Long translations in a window of their own\n- A reading control with the translate actions',
   permissions = { 'screen', 'speech', 'network', 'clipboard', 'input', 'dialogs' },
   settings = {
     {

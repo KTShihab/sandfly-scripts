@@ -2,11 +2,11 @@ local manifest = {
   id = 'shihabudheen.kts-tv-radio',
   name = 'KTS TV Radio',
   author = 'Shihabudheen K.T',
-  version = '2.9',
+  version = '2.10',
   minApiVersion = 8,
   testedApiVersion = 10,
   keepLoaded = true,
-  description = 'Live audio player and M4A/MP3 audio recorder for Malayalam News, AIR Malayalam, Malayalam Community Radios, Sports Channels, and Favorites.',
+  description = 'Plays Malayalam news television channels, All India Radio Malayalam stations from the official Akashvani list, community radios, sports channels and your own favourites, and records what plays as an M4A file. Calls and other audio are handled, so the stream pauses for a call and comes back after it.\n\nFeatures:\n- Live Malayalam news channels and AIR Malayalam stations\n- Community radios, sports channels and favourites\n- Play or stop, next or previous station, from a gesture or the Actions menu\n- Record the stream, with pause and resume\n- Audio focus and call handling\n- A reading control for the player\n- A list of the recordings, to play, rename, share or delete',
   permissions = { 'speech', 'input', 'network', 'dialogs', 'java' },
   commands = {
     { id = 'open_tv_radio', title = 'Open KTS TV Radio', menu = true },

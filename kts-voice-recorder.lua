@@ -1,12 +1,12 @@
 local manifest = {
   id = 'kts-voice-recorder',
   name = 'KTS Voice Recorder',
-  version = '1.2',
+  version = '1.3',
   author = 'Shihabudheen K.T',
   minApiVersion = 8,
   testedApiVersion = 8,
   keepLoaded = true,
-  description = 'Background M4A Voice Recorder for SandFly: native Android vibration cues (works even with SandFly vibration off), silent background Start/Pause/Resume, live screen reader tutorial capture, and auto-open window on Stop with Play, Rename, and Share.',
+  description = 'Records sound in the background as an M4A file, without opening a screen or the keyboard. It vibrates to say when it starts, pauses and stops, and the vibration works even with SandFly vibration off, so a class, a meeting or a tutorial can be recorded without a sound. When it stops, a window offers to play, rename or share the recording.\n\nFeatures:\n- Start, pause, resume and stop silently, from a gesture or the Actions menu\n- Vibration cues that work with SandFly vibration off\n- Live screen reader capture, so a tutorial is recorded as it is read\n- Play, rename or share the last recording\n- Settings for bitrate, channels, sample rate and audio source\n- A reading control for the recorder',
   permissions = { 'speech', 'input', 'dialogs', 'files', 'java' },
   settings = {
     {

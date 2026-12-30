@@ -2,10 +2,10 @@ local manifest = {
   id = 'kts.voice-typing',
   name = 'KTS Voice Typing',
   author = 'Shihabudheen K.T',
-  version = '1.5',
+  version = '1.6',
   minApiVersion = 8,
   testedApiVersion = 8,
-  description = 'Voice typing into any edit box on screen using Google Speech Recognition without opening the keyboard, with continuous live mode, auto punctuation, and translation.',
+  description = 'Types what you say into any edit box on the screen, without opening the keyboard. Start it, speak, and the words appear in the field. It can keep listening in continuous live mode, add full stops and spaces, and translate what you say into another language before typing it.\n\nFeatures:\n- Voice typing into the focused edit box, with no keyboard\n- Continuous live mode for long dictation\n- Automatic full stop and space\n- Translate the dictation into a target language\n- A choice of recognition language, including Malayalam, English, Hindi and Arabic\n- Append to the text already in the field, or replace it\n- Speak the dictated text back',
   permissions = {
     'screen',
     'actions',

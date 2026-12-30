@@ -18,10 +18,10 @@ local manifest = {
   id = 'shihab.call-control',
   name = 'Call control (beta)',
   author = 'Shihabudheen K.T',
-  version = '1.3',
+  version = '1.4',
   minApiVersion = 6,
   testedApiVersion = 6,
-  description = 'Beta, still being tested. On a call screen: one-finger swipe down answers a ringing call or switches the speaker, one-finger swipe up declines or ends the call, two-finger swipe down opens Add call and two-finger swipe up opens the dialpad. Everywhere else each swipe does what it normally does.',
+  description = 'Answers, declines and controls a phone call with one-finger swipes, without finding the buttons on the screen. A gesture acts only while a call screen is in front; anywhere else it does what it normally does, so nothing is taken away from other apps.\n\nFeatures:\n- One-finger swipe down answers a ringing call, and switches the speaker during a call\n- One-finger swipe up declines a ringing call, and ends a call\n- Two-finger swipe down opens Add call during a call\n- Two-finger swipe up opens the dialpad\n- A command that says which app is in front and what the call is doing\n- Settings for what the swipes do when no call is in front',
   permissions = { 'screen', 'actions', 'input', 'speech', 'system', 'java' },
   commands = {
     { id = 'down', title = 'Swipe down: answer or speaker' },

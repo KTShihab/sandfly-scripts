@@ -1,11 +1,11 @@
 local manifest = {
   id = 'kts-whatsapp-complete-suite',
   name = 'KTS WhatsApp Complete Suite',
-  version = '7.2',
+  version = '7.3',
   author = 'Shihabudheen K.T',
   minApiVersion = 8,
   testedApiVersion = 10,
-  description = 'Complete WhatsApp accessibility suite with toggleable grouping and hiding of inner message elements (Play, links, buttons), async multi-stage Read more expansion, full message button support in Actions menu (QR, UPI, Join group, CTA buttons), silenced audio progress updates, deduplicated delivery/played statuses, toggleable auto-play Voice & audio skipping, dedicated Reading Controls, muted voice recording, Bottom-Sheet Clear Chat, and Gemini integration.',
+  description = 'Makes WhatsApp and WhatsApp Business work with a screen reader. A message reads as one item, the buttons inside it move to its Actions menu, long messages expand, and delivery and played statuses are read once instead of again and again. Voice and audio messages have reading controls and playback commands of their own, and a voice message can be recorded, previewed and sent from a gesture.\n\nFeatures:\n- Buttons inside messages in the Actions menu, with grouping and hiding\n- Read more, expanded one step at a time\n- Message, chat and audio reading controls\n- Delivery and played statuses read once\n- Voice and audio playback: play, speed, seek, next and previous\n- Record, preview, send or discard a voice message\n- Clear chat, view contact, share, reply, forward, message info\n- Share a message to Gemini',
   apps = { 'com.whatsapp', 'com.whatsapp.w4b' },
   permissions = { 'screen', 'actions', 'speech', 'input', 'dialogs', 'system' },
   settings = {

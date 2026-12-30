@@ -1,11 +1,11 @@
 local manifest = {
   id = 'kts-blindgram-control-suite',
   name = 'blindGram Control Suite',
-  version = '2.9',
+  version = '2.10',
   author = 'Shihabudheen K.T',
   minApiVersion = 1,
   testedApiVersion = 7,
-  description = 'Compact full blindGram control suite for main screen, chat actions, audio player, direct message custom actions, and one-gesture voice record/send.',
+  description = 'A control suite for the blindGram messenger. The usual actions are commands, so they can sit on a gesture or in the Actions menu instead of being hunted for on the screen: the menus of the main screen, a chat and a message, the bottom tabs, mute, pin, delete, search, archive, read or unread, chat folders and a new message, the audio player, the message box, media, voice messages, and reply, Voice Transcription, forward and share for a message.\n\nFeatures:\n- Menus for the main screen, a chat and a message\n- Mute, pin, delete, search, archive, mark read or unread, switch folder, new message\n- Audio player: play or pause, rewind, forward, speed, close\n- Chat: focus the message box, attach media, record or send a voice message\n- Message: reply, Open Voice Transcription, forward, share\n- One control menu that gathers the actions in a single place',
   apps = { 'me.blindgram.messenger' },
   permissions = { 'screen', 'speech', 'actions', 'dialogs', 'input' },
   commands = {
